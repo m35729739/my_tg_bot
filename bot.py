@@ -11,8 +11,8 @@ bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
 
 GIFT_ID = "5170145012310081615"
-MIN_MSG = 3
-MAX_MSG = 9
+MIN_MSG = 10
+MAX_MSG = 10
 
 auction_state = {}
 
@@ -34,9 +34,8 @@ async def handle_message(message: Message):
     state = auction_state[chat_id]
     state["counter"] += 1
     
-    if state["counter"] >= state["target"]:
+    if state["counter"] == state["target"]:
         try:
-            # Отвечаем (reply) на выигрышное сообщение
             await message.reply(
                 f"🎁 **ДЖЕКПОТ** 🎁\n"
                 f"\n"
