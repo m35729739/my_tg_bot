@@ -11,7 +11,7 @@ bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
 
 GIFT_ID = "5170145012310081615"
-MIN_MSG = 10
+MIN_MSG = 3
 MAX_MSG = 10
 
 auction_state = {}
@@ -34,6 +34,7 @@ async def handle_message(message: Message):
     state = auction_state[chat_id]
     state["counter"] += 1
     
+    # Строгое равенство, чтобы выпадало ровно на загаданном числе
     if state["counter"] == state["target"]:
         try:
             await message.reply(
@@ -52,6 +53,7 @@ async def handle_message(message: Message):
         except Exception as e:
             await message.answer(f"⚠️ Ошибка: {e}")
         
+        # Сбрасываем счетчик и загадываем новое число
         state["counter"] = 0
         state["target"] = random.randint(MIN_MSG, MAX_MSG)
 
