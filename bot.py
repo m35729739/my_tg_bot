@@ -12,7 +12,7 @@ dp = Dispatcher()
 
 GIFT_ID = "5170145012310081615"
 MIN_MSG = 3
-MAX_MSG = 10
+MAX_MSG = 9
 
 auction_state = {}
 
