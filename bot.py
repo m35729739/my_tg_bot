@@ -11,8 +11,8 @@ bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
 
 GIFT_ID = "5170145012310081615"
-MIN_MSG = 10
-MAX_MSG = 30
+MIN_MSG = 3
+MAX_MSG = 10
 
 auction_state = {}
 
@@ -44,7 +44,7 @@ async def handle_message(message: Message):
                 f"\n"
                 f"🙃 Поздравляем! Вы выиграли сердечко 💝 от @Doxej и @Hukyu\n"
                 f"\n"
-                f"  💸 Подарок придет не позднее 2 часов от @giftdoxhuk\n"
+                f"  💸 Подарок придет не позднее 2 часов\n"
                 f"\n"
                 f"🤝 [Чат с отзывами](https://telegram.me/otzividoxhuk) 🤝",
                 parse_mode="Markdown",
