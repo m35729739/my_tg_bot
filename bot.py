@@ -59,13 +59,13 @@ async def handle_message(message: Message):
                 disable_web_page_preview=True
             )
             
-            # 2. Уведомление ЛИЧНО ТЕБЕ (с кликабельной ссылкой на профиль)
+            # 2. Уведомление ЛИЧНО ТЕБЕ (с добавленным @Doxej)
             await bot.send_message(
                 ADMIN_ID,
                 f"🔔 <b>Новый победитель!</b>\n"
                 f"Чат: {message.chat.title}\n"
                 f"Победитель: <a href='tg://user?id={user_id}'>{user_name}</a>\n"
-                f"Напиши ему и отправь сердечко!",
+                f"Напиши ему и отправь сердечко! @Doxej",  # <-- Добавил @Doxej
                 parse_mode="HTML"
             )
             
