@@ -52,20 +52,21 @@ async def handle_message(message: Message):
                 f"\n"
                 f"🙃 Поздравляем! Вы выиграли сердечко 💝 от @Doxej и @Hukyu\n"
                 f"\n"
-                f"  💸 Подарок придет не позднее 12 часов\n"
+                f"  💸 Подарок придет не позднее 2 часов\n"
                 f"\n"
                 f"🤝 [Чат с отзывами](https://telegram.me/otzividoxhuk) 🤝",
                 parse_mode="Markdown",
                 disable_web_page_preview=True
             )
             
-            # 2. Уведомление ЛИЧНО ТЕБЕ
+            # 2. Уведомление ЛИЧНО ТЕБЕ (с кликабельной ссылкой на профиль)
             await bot.send_message(
                 ADMIN_ID,
-                f"🔔 **Новый победитель!**\n"
+                f"🔔 <b>Новый победитель!</b>\n"
                 f"Чат: {message.chat.title}\n"
-                f"Победитель: {user_name}\n"
-                f"Напиши ему и отправь сердечко!"
+                f"Победитель: <a href='tg://user?id={user_id}'>{user_name}</a>\n"
+                f"Напиши ему и отправь сердечко!",
+                parse_mode="HTML"
             )
             
         except Exception as e:
