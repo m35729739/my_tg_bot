@@ -6,24 +6,26 @@ from aiogram.types import Message
 
 BOT_TOKEN = "8342166744:AAHaL_dgi7Pg-FFcq_eS82Z9iOeTFXbFItA"
 
+# Твой ID для уведомлений
+ADMIN_ID = 5815462228
+
 logging.basicConfig(level=logging.INFO)
 bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
 
 GIFT_ID = "5170145012310081615"
 MIN_MSG = 4
-MAX_MSG = 15
+MAX_MSG = 12
 
 auction_state = {}
 
 @dp.message(F.chat.type.in_({"group", "supergroup"}))
 async def handle_message(message: Message):
-    # 1. Игнорируем системные сообщения (вход/выход из группы)
-    # У них нет текста И нет стикера/фото/гифки
+    # Игнорируем системные сообщения (входы/выходы)
     if not message.text and not message.sticker and not message.photo and not message.animation:
         return
 
-    # 2. Игнорируем ботов и команды
+    # Игнорируем ботов и команды
     if message.from_user.is_bot or (message.text and message.text.startswith("/")):
         return
     
@@ -42,6 +44,7 @@ async def handle_message(message: Message):
     
     if state["counter"] == state["target"]:
         try:
+            # 1. Сообщение в чат (reply на выигрышное сообщение)
             await message.reply(
                 f"🎁 **ДЖЕКПОТ** 🎁\n"
                 f"\n"
@@ -49,15 +52,26 @@ async def handle_message(message: Message):
                 f"\n"
                 f"🙃 Поздравляем! Вы выиграли сердечко 💝 от @Doxej и @Hukyu\n"
                 f"\n"
-                f"  💸 Подарок придет не позднее 2 часов\n"
+                f"  💸 Подарок придет не позднее 12 часов\n"
                 f"\n"
                 f"🤝 [Чат с отзывами](https://telegram.me/otzividoxhuk) 🤝",
                 parse_mode="Markdown",
                 disable_web_page_preview=True
             )
+            
+            # 2. Уведомление ЛИЧНО ТЕБЕ
+            await bot.send_message(
+                ADMIN_ID,
+                f"🔔 **Новый победитель!**\n"
+                f"Чат: {message.chat.title}\n"
+                f"Победитель: {user_name}\n"
+                f"Напиши ему и отправь сердечко!"
+            )
+            
         except Exception as e:
             await message.answer(f"⚠️ Ошибка: {e}")
         
+        # Сбрасываем счетчик и загадываем новое число
         state["counter"] = 0
         state["target"] = random.randint(MIN_MSG, MAX_MSG)
 
