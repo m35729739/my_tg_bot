@@ -31,7 +31,12 @@ async def handle_message(message: Message):
     
     chat_id = message.chat.id
     user_id = message.from_user.id
-    user_name = message.from_user.full_name
+    
+    # Берем @username, если он есть, иначе - имя
+    if message.from_user.username:
+        user_name = f"@{message.from_user.username}"
+    else:
+        user_name = message.from_user.full_name
     
     if chat_id not in auction_state:
         auction_state[chat_id] = {
@@ -59,13 +64,13 @@ async def handle_message(message: Message):
                 disable_web_page_preview=True
             )
             
-            # 2. Уведомление ЛИЧНО ТЕБЕ (с добавленным @Doxej)
+            # 2. Уведомление ЛИЧНО ТЕБЕ
             await bot.send_message(
                 ADMIN_ID,
                 f"🔔 <b>Новый победитель!</b>\n"
                 f"Чат: {message.chat.title}\n"
                 f"Победитель: <a href='tg://user?id={user_id}'>{user_name}</a>\n"
-                f"Напиши ему и отправь сердечко! @Doxej",  # <-- Добавил @Doxej
+                f"Напиши ему и отправь сердечко! @Doxej",
                 parse_mode="HTML"
             )
             
