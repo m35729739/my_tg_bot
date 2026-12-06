@@ -18,10 +18,11 @@ auction_state = {}
 
 @dp.message(F.chat.type.in_({"group", "supergroup"}))
 async def handle_message(message: Message):
-    # 1. Если это системное сообщение (нет отправителя) — игнорируем
-    if not message.from_user:
+    # 1. Игнорируем системные сообщения (вход/выход из группы)
+    # У них нет текста И нет стикера/фото/гифки
+    if not message.text and not message.sticker and not message.photo and not message.animation:
         return
-    
+
     # 2. Игнорируем ботов и команды
     if message.from_user.is_bot or (message.text and message.text.startswith("/")):
         return
