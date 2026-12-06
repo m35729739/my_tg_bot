@@ -11,14 +11,19 @@ bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
 
 GIFT_ID = "5170145012310081615"
-MIN_MSG = 3
-MAX_MSG = 10
+MIN_MSG = 4
+MAX_MSG = 15
 
 auction_state = {}
 
 @dp.message(F.chat.type.in_({"group", "supergroup"}))
 async def handle_message(message: Message):
+    # Игнорируем ботов и команды
     if message.from_user.is_bot or (message.text and message.text.startswith("/")):
+        return
+    
+    # Игнорируем системные сообщения (вход/выход, без текста)
+    if not message.text:
         return
     
     chat_id = message.chat.id
