@@ -14,8 +14,8 @@ bot = Bot(token=BOT_TOKEN)
 dp = Dispatcher()
 
 GIFT_ID = "5170145012310081615"
-MIN_MSG = 4
-MAX_MSG = 12
+MIN_MSG = 5
+MAX_MSG = 25
 
 auction_state = {}
 
